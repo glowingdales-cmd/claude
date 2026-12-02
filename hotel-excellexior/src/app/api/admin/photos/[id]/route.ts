@@ -1,10 +1,9 @@
-import { unlink } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { MEDIA_PREFIX, revalidatePhotoPages, UPLOAD_DIR, UPLOAD_NAME_PATTERN } from "@/lib/photos";
+import { revalidatePhotoPages } from "@/lib/photos";
+import { deletePhotoFile } from "@/lib/photo-storage";
 
 const patchSchema = z.union([
   z.object({ move: z.enum(["up", "down"]) }),
@@ -71,12 +70,7 @@ export async function DELETE(_request: Request, ctx: RouteContext<"/api/admin/ph
 
   await prisma.photo.delete({ where: { id } });
 
-  // Uploaded files are removed from disk; bundled /photos/* files stay, since
-  // other albums (or a future re-seed) may still use them.
-  const name = photo.url.startsWith(MEDIA_PREFIX) ? photo.url.slice(MEDIA_PREFIX.length) : null;
-  if (name && UPLOAD_NAME_PATTERN.test(name)) {
-    await unlink(path.join(UPLOAD_DIR, name)).catch(() => {});
-  }
+  await deletePhotoFile(photo.url);
 
   revalidatePhotoPages();
   return NextResponse.json({ ok: true });

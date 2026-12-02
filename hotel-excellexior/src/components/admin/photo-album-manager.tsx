@@ -7,6 +7,30 @@ import HotelPhoto from "@/components/hotel-photo";
 import { inputClass } from "@/components/forms/styles";
 import type { SitePhoto } from "@/lib/photos";
 
+const MAX_SIDE = 2000;
+
+/**
+ * Downscales a photo to at most MAX_SIDE px and re-encodes it as WebP before
+ * upload, so phone photos (often 5–10 MB) fit under Vercel's 4.5 MB request
+ * limit and load fast on the site. Falls back to the original file if the
+ * browser can't decode or encode it.
+ */
+async function resizeForUpload(file: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.85));
+    return blob && blob.type === "image/webp" ? blob : file;
+  } catch {
+    return file;
+  }
+}
+
 export default function PhotoAlbumManager({
   albumId,
   label,
@@ -55,7 +79,7 @@ export default function PhotoAlbumManager({
     const body = new FormData();
     body.set("album", albumId);
     body.set("alt", newAlt);
-    body.set("file", file);
+    body.set("file", await resizeForUpload(file), "photo.webp");
     const ok = await run(() => fetch("/api/admin/photos", { method: "POST", body }));
     if (ok) {
       setNewAlt("");
@@ -158,7 +182,7 @@ export default function PhotoAlbumManager({
         <form onSubmit={onUpload} className="mt-6 flex flex-wrap items-end gap-3 border-t border-ink/10 pt-5">
           <div className="min-w-[200px] flex-1">
             <label htmlFor={`${albumId}-file`} className="block text-xs font-medium text-ink/70">
-              Nouvelle photo (JPG, PNG ou WebP, 10 Mo max.)
+              Nouvelle photo (JPG, PNG ou WebP — réduite automatiquement)
             </label>
             <input
               id={`${albumId}-file`}

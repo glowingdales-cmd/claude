@@ -2,13 +2,17 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// Postgres (Neon via the Vercel Marketplace). DATABASE_URL is the pooled
+// connection used at runtime; DATABASE_URL_UNPOOLED is the direct one Prisma
+// needs for `db push`.
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
-// SQLite has no native enum support in Prisma; statuses are plain strings
-// constrained by the TS union types in src/lib/constants.ts.
+// Statuses are plain strings (not Prisma enums) constrained by the TS union
+// types in src/lib/constants.ts.
 model Reservation {
   id            String   @id @default(cuid())
   createdAt     DateTime @default(now())
