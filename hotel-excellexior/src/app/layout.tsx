@@ -19,7 +19,7 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.hotelexcellexior.cm"),
+  metadataBase: new URL("https://hotelexcellexior.com"),
   title: {
     default: `${SITE.name} — Hôtel d'affaires à Yaoundé`,
     template: `%s — ${SITE.name}`,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: `${SITE.name} — Hôtel d'affaires à Yaoundé`,
     description:
       "Chambres, salle de réunion, restaurant et parking sécurisé au cœur de Yaoundé.",
-    url: "https://www.hotelexcellexior.cm",
+    url: "https://hotelexcellexior.com",
     siteName: SITE.name,
     locale: "fr_FR",
     type: "website",
