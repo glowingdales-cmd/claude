@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { CheckCircle2, Loader2, Smartphone } from "lucide-react";
 import { reservationSchema, type ReservationInput } from "@/lib/validation";
-import { PAYMENT_METHODS } from "@/lib/constants";
+import { PAYMENT_METHODS, SITE } from "@/lib/constants";
 import type { roomsWithContent } from "@/lib/content";
 import Field from "@/components/forms/field";
 import { inputClass, inputErrorClass } from "@/components/forms/styles";
@@ -189,14 +189,18 @@ export default function ReservationForm({
         </div>
       </fieldset>
 
-      {activePayment?.number && (
+      {activePayment?.merchantCode && (
         <div className="sm:col-span-2 rounded-sm border border-brass/30 bg-brass/10 p-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Smartphone className="h-4 w-4 text-brass" aria-hidden="true" />
-            Déposez l&apos;acompte sur le {activePayment.label} suivant :
+            Payez l&apos;acompte avec le code marchand {activePayment.label} :
           </p>
           <p className="mt-1.5 font-display text-lg font-semibold text-burgundy">
-            {activePayment.number}
+            {activePayment.merchantCode}
+          </p>
+          <p className="mt-1 text-sm text-ink/75">
+            Composez <span className="font-semibold">{activePayment.dial}</span> — nom du compte :{" "}
+            <span className="font-semibold">{SITE.merchantName}</span>
           </p>
           <p className="mt-1 text-xs text-ink/60">
             Puis indiquez ci-dessous la référence de la transaction reçue par

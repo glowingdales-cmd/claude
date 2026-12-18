@@ -3,56 +3,52 @@ export const SITE = {
   tagline: "L'excellence hôtelière au cœur de Yaoundé",
   city: "Yaoundé",
   country: "Cameroun",
-  address: "Quartier Bastos, Yaoundé, Cameroun",
-  phone: "+237 6XX XXX XXX",
-  phoneHref: "+2376XXXXXXXX",
+  address: "Yaoundé IV, Rue de Kondengui, N° 4.072, en face de la salle des fêtes El Pachenko",
+  // What Google Maps is asked for: the full postal address does not geocode.
+  mapQuery: "Hotel Excellexior, Kondengui, Yaoundé, Cameroun",
+  // Voice calls only; messages go to the WhatsApp number below.
+  phones: [
+    { operator: "MTN", label: "672 55 89 53", href: "tel:+237672558953" },
+    { operator: "Orange", label: "695 93 46 51", href: "tel:+237695934651" },
+  ],
+  whatsappNumber: "237671694226",
+  whatsappLabel: "671 69 42 26",
   email: "contact@hotelexcellexior.cm",
   facebook: "https://www.facebook.com/Hotelexcellexior",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "237670000000",
-  orangeMoneyNumber: process.env.NEXT_PUBLIC_ORANGE_MONEY_NUMBER ?? "237690000000",
-  mtnMomoNumber: process.env.NEXT_PUBLIC_MTN_MOMO_NUMBER ?? "237670000000",
+  merchantName: "HOTEL EXCELLE-XIOR",
 } as const;
 
+// `size` is in m²; 0 means "not communicated" and hides it on the site.
 export const ROOM_TYPES = [
   {
-    slug: "standard",
-    name: "Chambre Standard",
-    price: 35000,
+    slug: "confort",
+    name: "Chambre Confort",
+    price: 17500,
     capacity: 2,
-    size: 22,
+    size: 0,
     description:
-      "Confortable et lumineuse, idéale pour les voyageurs d'affaires ou un court séjour à Yaoundé.",
-    amenities: ["Lit Queen Size", "Climatisation", "Wi-Fi haut débit", "TV écran plat", "Salle de bain privée", "Bureau de travail"],
+      "L'essentiel du confort pour un voyage d'affaires ou un court séjour à Yaoundé.",
+    amenities: ["Climatisation", "Wi-Fi haut débit", "Salle de bain privée", "Équipements sportifs"],
   },
   {
-    slug: "deluxe",
-    name: "Chambre Deluxe",
-    price: 55000,
+    slug: "prestige",
+    name: "Chambre Prestige",
+    price: 22500,
     capacity: 2,
-    size: 30,
+    size: 0,
     description:
-      "Plus spacieuse, avec coin salon et vue dégagée sur la ville, pensée pour un séjour prolongé.",
-    amenities: ["Lit King Size", "Coin salon", "Climatisation", "Wi-Fi haut débit", "Minibar", "Peignoirs & chaussons", "Room service"],
+      "Un cran de confort supplémentaire, pensé pour les séjours professionnels comme pour la détente.",
+    amenities: ["Climatisation", "Wi-Fi haut débit", "Salle de bain privée", "Équipements sportifs", "Room service"],
   },
   {
-    slug: "suite-executive",
-    name: "Suite Exécutive",
-    price: 85000,
-    capacity: 3,
-    size: 45,
+    slug: "excelle",
+    name: "Chambre Excelle",
+    price: 26500,
+    capacity: 2,
+    size: 0,
     description:
-      "Suite haut de gamme avec salon séparé, parfaite pour les cadres et hôtes de marque.",
-    amenities: ["Chambre + salon séparé", "Baignoire & douche", "Machine à café", "Coffre-fort", "Service de blanchisserie prioritaire", "Accès lounge"],
-  },
-  {
-    slug: "suite-presidentielle",
-    name: "Suite Présidentielle",
-    price: 150000,
-    capacity: 4,
-    size: 70,
-    description:
-      "Notre plus grand espace : réception privée, salle à manger et vue panoramique sur Yaoundé.",
-    amenities: ["Salle à manger privée", "Salon de réception", "2 salles de bain", "Butler sur demande", "Transfert aéroport inclus", "Vue panoramique"],
+      "Notre catégorie la plus haute, pour profiter pleinement de votre séjour à l'Hôtel Excellexior.",
+    amenities: ["Climatisation", "Wi-Fi haut débit", "Salle de bain privée", "Équipements sportifs", "Room service"],
   },
 ] as const;
 
@@ -70,47 +66,27 @@ export const PHOTO_ALBUMS = [
 
 export const MEETING_SPACES = [
   {
-    name: "Salle de Conférence Excellexior",
+    name: "Salle de réunion",
     photo: "/photos/salle-conference.webp",
-    capacity: "Jusqu'à 120 personnes",
-    bestFor: "Conférences, séminaires, assemblées générales",
-    features: ["Sonorisation professionnelle", "Vidéoprojecteur & écran géant", "Wi-Fi dédié", "Climatisation", "Pause-café & restauration sur demande"],
+    capacity: "20 places assises maximum",
+    bestFor: "Réunions professionnelles, formations, entretiens",
+    features: ["Vidéoprojecteur & écran", "Wi-Fi", "Climatisation", "Pause-café & restauration sur demande"],
   },
   {
-    name: "Salons Privés d'Affaires",
-    photo: "/photos/salon-affaires.webp",
-    capacity: "8 à 40 personnes",
-    bestFor: "Réunions de direction, formations, entretiens",
-    features: ["Configuration modulable (U, théâtre, classe)", "Écran interactif", "Service traiteur", "Secrétariat sur demande"],
-  },
-  {
-    name: "Restaurant, Traiteur & Événementiel",
+    name: "Restaurant & Traiteur",
     photo: "/photos/salle-banquet.webp",
-    capacity: "Jusqu'à 300 invités",
-    bestFor: "Mariages, réceptions, dîners et cocktails d'entreprise",
-    features: ["Salle de banquet climatisée", "Service traiteur & buffet", "Bar dédié", "Décoration personnalisable", "Parking dédié aux invités"],
+    capacity: "80 personnes maximum",
+    bestFor: "Dîners entre amis, afterworks et réceptions professionnelles",
+    features: ["Service traiteur & buffet", "Bar", "Climatisation"],
   },
 ] as const;
 
-export const SERVICES = [
-  "Wi-Fi gratuit haut débit",
-  "Restaurant & Bar panoramique",
-  "Petit-déjeuner buffet inclus",
-  "Piscine extérieure",
-  "Salle de sport (Fitness)",
-  "Spa & massage sur réservation",
-  "Navette aéroport (Nsimalen)",
-  "Room service 24h/24",
-  "Blanchisserie & pressing",
-  "Climatisation dans tout l'hôtel",
-  "Coffre-fort en chambre",
-  "Réception ouverte 24h/24",
-] as const;
-
+// Merchant codes only: the hotel does not want its Mobile Money phone numbers
+// published. `dial` is the USSD code the customer types.
 export const PAYMENT_METHODS = [
-  { id: "ORANGE_MONEY", label: "Orange Money", number: SITE.orangeMoneyNumber },
-  { id: "MTN_MOMO", label: "MTN Mobile Money", number: SITE.mtnMomoNumber },
-  { id: "CASH_ON_ARRIVAL", label: "Paiement à l'arrivée (cash)", number: null },
+  { id: "ORANGE_MONEY", label: "Orange Money", merchantCode: "782653", dial: "#150*47#" },
+  { id: "MTN_MOMO", label: "MTN Mobile Money", merchantCode: "916326", dial: "*126*4*916326*Montant#" },
+  { id: "CASH_ON_ARRIVAL", label: "Paiement à l'arrivée (cash)", merchantCode: null, dial: null },
 ] as const;
 
 export type ReservationStatusValue = "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";

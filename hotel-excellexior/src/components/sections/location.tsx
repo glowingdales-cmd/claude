@@ -1,10 +1,10 @@
-import { MapPin, PlaneLanding } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 import Reveal from "@/components/motion/reveal";
 import { SITE } from "@/lib/constants";
 import type { SiteContent } from "@/lib/content";
 
 export default function Location({ content }: { content: SiteContent["location"] }) {
-  const mapQuery = encodeURIComponent(`${SITE.name} ${content.address}`);
+  const mapQuery = encodeURIComponent(SITE.mapQuery);
 
   return (
     <section className="px-6 py-20 md:px-8 md:py-28">
@@ -21,7 +21,7 @@ export default function Location({ content }: { content: SiteContent["location"]
             {content.address}
           </p>
           <p className="mt-2 flex items-start gap-2.5 text-base text-ink/70">
-            <PlaneLanding className="mt-0.5 h-5 w-5 shrink-0 text-brass" aria-hidden="true" />
+            <Navigation className="mt-0.5 h-5 w-5 shrink-0 text-brass" aria-hidden="true" />
             {content.access}
           </p>
         </Reveal>

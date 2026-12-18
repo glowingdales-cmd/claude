@@ -12,9 +12,9 @@ import { roomsWithContent } from "@/lib/content";
 import { getSiteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Chambres & Suites",
+  title: "Chambres",
   description:
-    "Découvrez les chambres Standard, Deluxe, Suite Exécutive et Suite Présidentielle de l'Hôtel Excellexior à Yaoundé : équipements, tarifs et réservation.",
+    "Découvrez les chambres Confort, Prestige et Excelle de l'Hôtel Excellexior à Yaoundé : équipements, tarifs et réservation.",
 };
 
 export default async function ChambresPage() {
@@ -73,9 +73,11 @@ export default async function ChambresPage() {
                     <span className="flex items-center gap-1.5">
                       <Users className="h-4 w-4" aria-hidden="true" /> {room.capacity} personnes
                     </span>
-                    <span className="flex items-center gap-1.5">
-                      <Maximize className="h-4 w-4" aria-hidden="true" /> {room.size} m²
-                    </span>
+                    {room.size > 0 && (
+                      <span className="flex items-center gap-1.5">
+                        <Maximize className="h-4 w-4" aria-hidden="true" /> {room.size} m²
+                      </span>
+                    )}
                   </div>
                   <p className="mt-4 text-base leading-relaxed text-ink/70">
                     {room.description}

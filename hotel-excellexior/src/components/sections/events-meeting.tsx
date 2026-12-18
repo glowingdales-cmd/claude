@@ -23,7 +23,7 @@ export default function EventsMeeting({ content }: { content: SiteContent["event
           <p className="mt-5 text-base leading-relaxed text-ink/70">{content.text}</p>
         </Reveal>
 
-        <StaggerGroup className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <StaggerGroup className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
           {content.spaces.map((space, i) => (
             <motion.div
               key={i}
@@ -36,7 +36,7 @@ export default function EventsMeeting({ content }: { content: SiteContent["event
                 <HotelPhoto
                   src={MEETING_SPACES[i].photo}
                   alt={space.name}
-                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-110"
                 />
               </div>

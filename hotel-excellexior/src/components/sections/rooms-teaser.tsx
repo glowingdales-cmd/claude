@@ -40,7 +40,7 @@ export default function RoomsTeaser({
           </Link>
         </Reveal>
 
-        <StaggerGroup className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGroup className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
           {rooms.map((room) => (
             <motion.div key={room.slug} variants={staggerItem}>
               <Link
@@ -52,7 +52,7 @@ export default function RoomsTeaser({
                     <HotelPhoto
                       src={coverPhotos[room.slug]!.url}
                       alt={room.name}
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-110"
                     />
                   ) : (
@@ -67,9 +67,11 @@ export default function RoomsTeaser({
                     <span className="flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" aria-hidden="true" /> {room.capacity} pers.
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Maximize className="h-3.5 w-3.5" aria-hidden="true" /> {room.size} m²
-                    </span>
+                    {room.size > 0 && (
+                      <span className="flex items-center gap-1">
+                        <Maximize className="h-3.5 w-3.5" aria-hidden="true" /> {room.size} m²
+                      </span>
+                    )}
                   </div>
                   <p className="mt-3 font-display text-xl font-semibold text-burgundy">
                     {room.price.toLocaleString("fr-FR")} FCFA

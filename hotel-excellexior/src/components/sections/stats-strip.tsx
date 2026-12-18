@@ -1,9 +1,9 @@
-import { BedDouble, Car, PartyPopper, PlaneLanding } from "lucide-react";
+import { BedDouble, Car, MapPin, Users } from "lucide-react";
 import Reveal from "@/components/motion/reveal";
 import AnimatedCounter from "@/components/motion/animated-counter";
 import type { SiteContent } from "@/lib/content";
 
-const ICONS = [BedDouble, PartyPopper, Car, PlaneLanding];
+const ICONS = [BedDouble, Users, Car, MapPin];
 
 export default function StatsStrip({ content }: { content: SiteContent["stats"] }) {
   return (

@@ -10,7 +10,7 @@ import NavLogo from "@/components/logo";
 const LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/chambres", label: "Chambres" },
-  { href: "/#evenementiel", label: "Salles & Événements" },
+  { href: "/#evenementiel", label: "Réunions & Réceptions" },
   { href: "/#parking", label: "Parking" },
   { href: "/#galerie", label: "Galerie" },
   { href: "/contact", label: "Contact" },
@@ -79,13 +79,13 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-5 lg:flex">
           <a
-            href={`tel:${SITE.phoneHref}`}
+            href={SITE.phones[0].href}
             className={`flex items-center gap-2 text-sm font-medium cursor-pointer ${
               scrolled ? "text-ink" : "text-white"
             }`}
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            {SITE.phone}
+            {SITE.phones[0].label}
           </a>
           <Link
             href="/contact#reservation"

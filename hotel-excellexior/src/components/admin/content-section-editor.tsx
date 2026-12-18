@@ -10,7 +10,7 @@ type Path = (string | number)[];
 
 function labelFor(path: Path) {
   const pattern = path.map((p) => (typeof p === "number" ? "*" : p)).join(".");
-  // Room fields are keyed by slug ("rooms.standard.price"): try "rooms.*.price" too.
+  // Room fields are keyed by slug ("rooms.confort.price"): try "rooms.*.price" too.
   const wildcardFirstKey = [path[0], "*", ...path.slice(2)].join(".");
   const last = String(path[path.length - 1]);
   return FIELD_LABELS[pattern] ?? FIELD_LABELS[wildcardFirstKey] ?? FIELD_LABELS[last] ?? last;

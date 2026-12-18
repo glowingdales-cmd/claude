@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarCheck, MessageCircle, Smartphone, Wallet } from "lucide-react";
 import Reveal from "@/components/motion/reveal";
+import { PAYMENT_METHODS, SITE } from "@/lib/constants";
 import type { SiteContent } from "@/lib/content";
 
 const ICONS = [CalendarCheck, Smartphone, MessageCircle];
@@ -21,17 +22,28 @@ export default function PaymentMethods({ content }: { content: SiteContent["paym
           </p>
         </Reveal>
 
-        <div className="mt-10 flex flex-wrap gap-4">
-          <span className="flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold">
-            <Wallet className="h-4 w-4 text-brass" aria-hidden="true" /> Orange Money
-          </span>
-          <span className="flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold">
-            <Wallet className="h-4 w-4 text-brass" aria-hidden="true" /> MTN Mobile Money
-          </span>
-          <span className="flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold">
-            <Wallet className="h-4 w-4 text-brass" aria-hidden="true" /> Espèces à l&apos;arrivée
-          </span>
+        <div className="mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
+          {PAYMENT_METHODS.map((method) => (
+            <div key={method.id} className="rounded-sm bg-white/10 p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <Wallet className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                {method.merchantCode ? method.label : "Espèces à l'arrivée"}
+              </p>
+              {method.merchantCode && (
+                <>
+                  <p className="mt-3 text-xs text-stone-soft/65">Code marchand</p>
+                  <p className="font-display text-2xl font-semibold tabular-nums">{method.merchantCode}</p>
+                  <p className="mt-1 text-xs text-stone-soft/65">
+                    Composez <span className="font-semibold text-white">{method.dial}</span>
+                  </p>
+                </>
+              )}
+            </div>
+          ))}
         </div>
+        <p className="mt-4 text-sm text-stone-soft/70">
+          Nom du compte : <span className="font-semibold text-white">{SITE.merchantName}</span>
+        </p>
 
         <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3">
           {content.steps.map(({ title, description }, i) => {

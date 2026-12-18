@@ -10,7 +10,7 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
-import { ArrowRight, ChevronDown, MapPin, PlaneLanding } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
 import { SITE } from "@/lib/constants";
 import HotelPhoto from "@/components/hotel-photo";
 import { useIntroDone } from "@/components/motion/intro-state";
@@ -20,7 +20,7 @@ const SLIDES = [
   { src: "/photos/facade-nuit.webp", alt: "Façade de l'Hôtel Excellexior illuminée de nuit" },
   { src: "/photos/cour-nuit.webp", alt: "Cour intérieure de l'hôtel éclairée le soir" },
   { src: "/photos/facade-jour.webp", alt: "Façade de l'hôtel en journée" },
-  { src: "/photos/salle-banquet.webp", alt: "Salle de banquet dressée pour une réception" },
+  { src: "/photos/salle-banquet.webp", alt: "Restaurant de l'hôtel dressé pour un dîner" },
 ];
 const SLIDE_MS = 6500;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -161,7 +161,7 @@ export default function Hero({ content }: { content: SiteContent["hero"] }) {
       </motion.div>
 
       {/* Ticket-stub detail: a grounded, real selling point for a business
-          hotel — distance to the airport — styled like a departure board. */}
+          hotel — distance to the city centre — styled like a departure board. */}
       <motion.div
         initial={{ opacity: 0, x: 30 }}
         animate={introDone ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
@@ -169,11 +169,11 @@ export default function Hero({ content }: { content: SiteContent["hero"] }) {
         className="absolute bottom-28 right-6 z-10 hidden max-w-xs rounded-lg border border-white/15 bg-burgundy/70 px-5 py-4 backdrop-blur-md md:right-10 md:block"
       >
         <div className="flex items-center gap-2 text-brass">
-          <PlaneLanding className="h-4 w-4" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-wider">{content.airportTitle}</span>
+          <MapPin className="h-4 w-4" aria-hidden="true" />
+          <span className="text-xs font-semibold uppercase tracking-wider">{content.locationTitle}</span>
         </div>
-        <p className="mt-1 font-display text-2xl font-semibold text-white">{content.airportValue}</p>
-        <p className="text-xs text-stone-soft/60">{content.airportNote}</p>
+        <p className="mt-1 font-display text-2xl font-semibold text-white">{content.locationValue}</p>
+        <p className="text-xs text-stone-soft/60">{content.locationNote}</p>
       </motion.div>
 
       {/* Slide indicators: the active one fills up over the slide's duration.

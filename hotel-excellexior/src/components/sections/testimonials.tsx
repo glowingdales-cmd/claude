@@ -80,7 +80,7 @@ export default function Testimonials({ content }: { content: SiteContent["testim
             </AnimatePresence>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className={`mt-8 items-center justify-center gap-4 ${count > 1 ? "flex" : "hidden"}`}>
             <button
               type="button"
               onClick={() => go(index - 1)}

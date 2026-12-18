@@ -25,8 +25,6 @@ Copier `.env.example` vers `.env` et ajuster :
 
 | Variable | Rôle |
 |---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Numéro WhatsApp de l'hôtel (format international, sans `+`) |
-| `NEXT_PUBLIC_ORANGE_MONEY_NUMBER` / `NEXT_PUBLIC_MTN_MOMO_NUMBER` | Numéros marchands affichés aux clients pour le dépôt |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Identifiants créés par `npm run db:seed` |
 | `AUTH_SECRET` | Chaîne aléatoire longue servant à signer les sessions admin |
 
@@ -35,7 +33,7 @@ Copier `.env.example` vers `.env` et ajuster :
 - Page d'accueil avec toutes les sections (chambres en aperçu, salles de
   réunion & événementiel, parking, services, galerie, témoignages,
   localisation, moyens de paiement, FAQ).
-- Page `/chambres` : détail des 4 catégories de chambres.
+- Page `/chambres` : détail des 3 catégories de chambres.
 - Page `/contact` : formulaire de réservation + formulaire de contact,
   enregistrés en base de données.
 - Bouton WhatsApp flottant + liens directs partout sur le site.
@@ -49,12 +47,11 @@ Copier `.env.example` vers `.env` et ajuster :
    sortant). Chaque photo est donc un emplacement réservé stylisé
    (`PhotoPlaceholder`) — à remplacer par de vraies images (`next/image`)
    dans `src/lib/constants.ts` et les composants `sections/*`.
-2. **Coordonnées réelles.** Téléphone, adresse exacte et numéros Mobile
-   Money sont des valeurs d'exemple dans `src/lib/constants.ts` et `.env` —
-   à remplacer par les vraies informations de l'hôtel.
+2. **Coordonnées.** Téléphones, WhatsApp, adresse et codes marchands sont dans
+   `src/lib/constants.ts` ; l'adresse e-mail reste à confirmer.
 3. **Paiement Orange Money / MTN Mobile Money.** Sans contrat marchand
    actif, le site ne peut pas débiter automatiquement un client. Le
-   formulaire de réservation affiche donc le numéro marchand de l'hôtel et
+   formulaire de réservation affiche donc le code marchand de l'hôtel et
    demande la référence de transaction après un dépôt manuel ; l'admin
    confirme ensuite le paiement dans le tableau de bord. Pour un paiement
    automatique en ligne (API Orange Money Web Payment / MTN MoMo

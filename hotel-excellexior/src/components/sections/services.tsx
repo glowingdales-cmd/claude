@@ -9,9 +9,7 @@ import {
   PlaneTakeoff,
   Shirt,
   ShieldCheck,
-  Sparkles,
   UtensilsCrossed,
-  Waves,
   Wifi,
 } from "lucide-react";
 import Reveal from "@/components/motion/reveal";
@@ -20,7 +18,7 @@ import type { SiteContent } from "@/lib/content";
 
 // Icons follow the order of the default service list; services the admin
 // adds beyond it get a generic check icon.
-const ICONS = [Wifi, UtensilsCrossed, Waves, Dumbbell, Sparkles, PlaneTakeoff, Shirt, AirVent, Bath, ShieldCheck];
+const ICONS = [Wifi, UtensilsCrossed, Dumbbell, PlaneTakeoff, Shirt, AirVent, Bath, ShieldCheck];
 
 export default function Services({ content }: { content: SiteContent["services"] }) {
   return (
@@ -35,7 +33,7 @@ export default function Services({ content }: { content: SiteContent["services"]
           </h2>
         </Reveal>
 
-        <StaggerGroup className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+        <StaggerGroup className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {content.items.map((label, i) => {
             const Icon = ICONS[i] ?? CheckCircle2;
             return (

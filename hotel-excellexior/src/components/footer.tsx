@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE } from "@/lib/constants";
 import BrassDivider from "@/components/brass-divider";
 import FacebookIcon from "@/components/icons/facebook-icon";
@@ -18,7 +18,7 @@ export default function Footer() {
             </p>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone-soft/70">
-            {SITE.tagline}. Chambres, salles de réunion, événementiel et
+            {SITE.tagline}. Chambres, salle de réunion, restaurant et
             parking sécurisé au cœur de {SITE.city}.
           </p>
           <a
@@ -39,7 +39,7 @@ export default function Footer() {
           </p>
           <ul className="mt-4 space-y-2.5 text-sm text-stone-soft/75">
             <li><Link className="cursor-pointer hover:text-brass" href="/chambres">Chambres</Link></li>
-            <li><Link className="cursor-pointer hover:text-brass" href="/#evenementiel">Salles & Événements</Link></li>
+            <li><Link className="cursor-pointer hover:text-brass" href="/#evenementiel">Réunions & Réceptions</Link></li>
             <li><Link className="cursor-pointer hover:text-brass" href="/#parking">Parking sécurisé</Link></li>
             <li><Link className="cursor-pointer hover:text-brass" href="/#services">Services & équipements</Link></li>
             <li><Link className="cursor-pointer hover:text-brass" href="/contact">Contact & réservation</Link></li>
@@ -56,9 +56,24 @@ export default function Footer() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
               {SITE.address}
             </li>
+            {SITE.phones.map((phone) => (
+              <li key={phone.href} className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                <a className="cursor-pointer hover:text-brass" href={phone.href}>
+                  Appels {phone.operator} : {phone.label}
+                </a>
+              </li>
+            ))}
             <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
-              <a className="cursor-pointer hover:text-brass" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
+              <MessageCircle className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+              <a
+                className="cursor-pointer hover:text-brass"
+                href={`https://wa.me/${SITE.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp (messages) : {SITE.whatsappLabel}
+              </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />

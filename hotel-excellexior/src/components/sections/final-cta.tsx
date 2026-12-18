@@ -33,7 +33,7 @@ export default function FinalCta({ content }: { content: SiteContent["finalCta"]
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
           </a>
           <a
-            href={`tel:${SITE.phoneHref}`}
+            href={SITE.phones[0].href}
             className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink/30 px-7 py-3.5 text-sm font-semibold transition-colors hover:border-ink"
           >
             <Phone className="h-4 w-4" aria-hidden="true" /> Appeler

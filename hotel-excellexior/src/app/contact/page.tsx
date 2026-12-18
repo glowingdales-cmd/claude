@@ -12,7 +12,7 @@ import { getSiteContent } from "@/lib/site-content";
 export const metadata: Metadata = {
   title: "Contact & Réservation",
   description:
-    "Contactez l'Hôtel Excellexior à Yaoundé ou réservez votre chambre, salle de réunion ou événement. Paiement par Orange Money, MTN Mobile Money ou à l'arrivée.",
+    "Contactez l'Hôtel Excellexior à Yaoundé ou réservez votre chambre, salle de réunion ou réception. Paiement par Orange Money, MTN Mobile Money ou à l'arrivée.",
 };
 
 export default async function ContactPage({
@@ -41,9 +41,11 @@ export default async function ContactPage({
             </Reveal>
 
             <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-6 text-sm text-stone-soft/80">
-              <a href={`tel:${SITE.phoneHref}`} className="flex cursor-pointer items-center gap-2 hover:text-brass">
-                <Phone className="h-4 w-4 text-brass" aria-hidden="true" /> {SITE.phone}
-              </a>
+              {SITE.phones.map((phone) => (
+                <a key={phone.href} href={phone.href} className="flex cursor-pointer items-center gap-2 hover:text-brass">
+                  <Phone className="h-4 w-4 text-brass" aria-hidden="true" /> Appels {phone.operator} : {phone.label}
+                </a>
+              ))}
               <a href={`mailto:${SITE.email}`} className="flex cursor-pointer items-center gap-2 hover:text-brass">
                 <Mail className="h-4 w-4 text-brass" aria-hidden="true" /> {SITE.email}
               </a>
@@ -53,10 +55,10 @@ export default async function ContactPage({
                 rel="noopener noreferrer"
                 className="flex cursor-pointer items-center gap-2 hover:text-brass"
               >
-                <MessageCircle className="h-4 w-4 text-brass" aria-hidden="true" /> Écrire sur WhatsApp
+                <MessageCircle className="h-4 w-4 text-brass" aria-hidden="true" /> WhatsApp (messages uniquement) : {SITE.whatsappLabel}
               </a>
               <span className="flex items-center gap-2 text-stone-soft/60">
-                <MapPin className="h-4 w-4 text-brass" aria-hidden="true" /> {SITE.address}
+                <MapPin className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" /> {SITE.address}
               </span>
             </Reveal>
           </div>

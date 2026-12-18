@@ -1,4 +1,4 @@
-import { MEETING_SPACES, ROOM_TYPES } from "@/lib/constants";
+import { MEETING_SPACES, ROOM_TYPES, SITE } from "@/lib/constants";
 
 /**
  * Every editable text of the home and rooms pages, with its default value.
@@ -11,12 +11,12 @@ export const DEFAULT_CONTENT = {
   hero: {
     title: "L'excellence hôtelière, en plein cœur de Yaoundé.",
     subtitle:
-      "Chambres raffinées, salles de réunion équipées, parking sécurisé et jardins événementiels : l'Hôtel Excellexior accueille vos séjours d'affaires comme vos grands jours.",
+      "Chambres confortables, salle de réunion équipée, restaurant et parking sécurisé : l'Hôtel Excellexior accueille vos séjours d'affaires, vos réunions et vos réceptions professionnelles.",
     primaryCta: "Réserver une chambre",
     secondaryCta: "Voir les chambres",
-    airportTitle: "Aéroport Nsimalen",
-    airportValue: "≈ 25 min",
-    airportNote: "Navette sur demande",
+    locationTitle: "Poste centrale",
+    locationValue: "≈ 5 min",
+    locationNote: "À proximité du centre-ville",
   },
   roomsTeaser: {
     eyebrow: "Hébergement",
@@ -25,17 +25,17 @@ export const DEFAULT_CONTENT = {
   },
   stats: {
     items: [
-      { value: "48", label: "Chambres & suites" },
-      { value: "300", label: "Invités en événementiel" },
-      { value: "60+", label: "Places de parking sécurisées" },
-      { value: "25 min", label: "De l'aéroport de Nsimalen" },
+      { value: "48", label: "Chambres" },
+      { value: "80", label: "Personnes maximum en réception" },
+      { value: "16", label: "Places de parking sécurisées" },
+      { value: "5 min", label: "De la Poste centrale" },
     ],
   },
   about: {
     eyebrow: "Notre maison",
     title: "Une adresse de référence à Yaoundé",
     text:
-      "Depuis le quartier Bastos, l'Hôtel Excellexior reçoit voyageurs d'affaires, délégations et familles avec la même exigence : un service attentif, des espaces soignés et une sécurité sans compromis — pour un séjour, une réunion ou le plus beau jour de votre vie.",
+      "Rue de Kondengui, à 5 minutes de la Poste centrale, l'Hôtel Excellexior reçoit voyageurs d'affaires, délégations et familles avec la même exigence : un service attentif, des espaces soignés et une sécurité sans compromis — pour un séjour, une réunion ou un dîner entre amis.",
     highlights: [
       "Réception et sécurité ouvertes 24h/24",
       "Personnel bilingue français / anglais",
@@ -44,11 +44,11 @@ export const DEFAULT_CONTENT = {
     ],
   },
   events: {
-    eyebrow: "Réunions & grands jours",
-    title: "Salles de réunion, mariages et réceptions",
+    eyebrow: "Réunions & réceptions",
+    title: "Salle de réunion, restaurant et réceptions",
     text:
-      "Du séminaire d'entreprise au mariage de 300 invités, nos équipes événementielles prennent en charge l'organisation complète : traiteur, décoration, sonorisation et hébergement de vos invités.",
-    cta: "Demander un devis événementiel",
+      "Réunions professionnelles, dîners entre amis, afterworks et réceptions professionnelles : nos espaces accueillent jusqu'à 80 personnes, avec service traiteur et hébergement sur place.",
+    cta: "Demander un devis",
     spaces: MEETING_SPACES.map((space) => ({
       name: space.name as string,
       capacity: space.capacity as string,
@@ -58,18 +58,18 @@ export const DEFAULT_CONTENT = {
   },
   parking: {
     eyebrow: "Tranquillité d'esprit",
-    title: "Parking interne & externe, sécurisé 24h/24",
+    title: "16 places de parking sécurisées 24h/24",
     text:
-      "Garez votre véhicule en toute confiance : nos deux espaces de stationnement, surveillés jour et nuit, accueillent aussi bien les clients de l'hôtel que les invités de vos événements.",
+      "Garez votre véhicule en toute confiance : l'établissement dispose de 16 places de parking sécurisées, surveillées jour et nuit et réservées à sa clientèle.",
     features: [
       {
         title: "Parking interne",
         description:
-          "Accès direct et couvert, réservé aux clients résidents, avec places dédiées aux personnes à mobilité réduite.",
+          "Accès direct, réservé à la clientèle de l'hôtel.",
       },
       {
         title: "Parking externe surveillé",
-        description: "Cour extérieure clôturée pour les visiteurs, séminaires et événements, avec gardiennage dédié.",
+        description: "Stationnement clôturé, réservé à la clientèle, avec gardiennage dédié.",
       },
       {
         title: "Vidéosurveillance 24h/24",
@@ -88,9 +88,7 @@ export const DEFAULT_CONTENT = {
     items: [
       "Wi-Fi gratuit haut débit",
       "Restaurant & bar panoramique",
-      "Piscine extérieure",
-      "Salle de sport",
-      "Spa & massage sur réservation",
+      "Équipements sportifs dans chaque chambre",
       "Navette aéroport Nsimalen",
       "Blanchisserie & pressing",
       "Climatisation dans tout l'hôtel",
@@ -102,7 +100,7 @@ export const DEFAULT_CONTENT = {
     eyebrow: "Galerie",
     title: "L'hôtel en images",
     text:
-      "Chambres, salles, réceptions et cour intérieure : découvrez l'Hôtel Excellexior tel que nos clients le vivent. Touchez une photo pour l'agrandir.",
+      "Chambres, salle de réunion, restaurant et cour intérieure : découvrez l'Hôtel Excellexior tel que nos clients le vivent. Touchez une photo pour l'agrandir.",
   },
   testimonials: {
     eyebrow: "Ils nous ont fait confiance",
@@ -110,15 +108,15 @@ export const DEFAULT_CONTENT = {
     items: [
       {
         quote:
-          "Séminaire de 80 personnes organisé sans accroc : salle impeccable, pause-café soignée et équipe aux petits soins.",
-        name: "Brice M.",
-        role: "Directeur commercial, Yaoundé",
+          "",
+        name: "",
+        role: "",
       },
       {
         quote:
-          "Notre mariage à l'hôtel restera gravé dans nos mémoires. Décoration, traiteur et parking pour nos invités : tout était parfait.",
-        name: "Carine & Steve",
-        role: "Mariés en 2025",
+          "",
+        name: "",
+        role: "",
       },
       {
         quote:
@@ -131,8 +129,8 @@ export const DEFAULT_CONTENT = {
   location: {
     eyebrow: "Nous trouver",
     title: "Au cœur de Yaoundé, facile d'accès",
-    address: "Quartier Bastos, Yaoundé, Cameroun",
-    access: "À environ 25 minutes de l'aéroport international de Nsimalen",
+    address: SITE.address as string,
+    access: "À seulement 5 minutes de la Poste centrale et à proximité du centre-ville : un emplacement stratégique, idéal pour les professionnels en déplacement et la clientèle d'affaires.",
   },
   payment: {
     eyebrow: "Réservation simple & locale",
@@ -147,7 +145,7 @@ export const DEFAULT_CONTENT = {
       },
       {
         title: "2. Payez un acompte",
-        description: "Réglez l'acompte via Orange Money, MTN Mobile Money, ou optez pour un paiement à l'arrivée.",
+        description: "Réglez l'acompte avec le code marchand Orange Money ou MTN Mobile Money de l'hôtel, ou optez pour un paiement à l'arrivée.",
       },
       {
         title: "3. Recevez la confirmation",
@@ -163,22 +161,22 @@ export const DEFAULT_CONTENT = {
       {
         question: "Quels sont les horaires d'arrivée et de départ ?",
         answer:
-          "L'arrivée (check-in) est possible à partir de 14h00 et le départ (check-out) avant 12h00. Un départ tardif peut être organisé sur demande, selon disponibilité.",
+          "L'arrivée (check-in) est possible à partir de 12h00, et l'horaire peut être aménagé selon vos besoins. Une arrivée anticipée (early check-in) peut être accordée sur demande, sous réserve de disponibilité. Le départ (check-out) se fait avant 12h00.",
       },
       {
         question: "Le parking est-il payant ?",
         answer:
-          "Le parking interne est gratuit pour les clients résidents. Le parking externe est disponible pour les visiteurs et invités d'événements, avec un tarif préférentiel communiqué à la réservation.",
+          "Le parking est gratuit pour les clients résidents. Ses 16 places sécurisées sont réservées à la clientèle de l'hôtel.",
       },
       {
         question: "Puis-je payer par Orange Money ou MTN Mobile Money ?",
         answer:
-          "Oui. Lors de la réservation, choisissez Orange Money ou MTN Mobile Money : vous recevrez le numéro marchand et les instructions pour effectuer votre dépôt, puis indiquerez la référence de transaction.",
+          "Oui. Lors de la réservation, choisissez Orange Money ou MTN Mobile Money : le code marchand de l'hôtel et la marche à suivre s'affichent pour effectuer votre dépôt, puis vous indiquez la référence de transaction.",
       },
       {
-        question: "Organisez-vous des mariages et événements d'entreprise ?",
+        question: "Quels types de réunions et de réceptions accueillez-vous ?",
         answer:
-          "Oui, notre équipe événementielle organise mariages, réceptions et réunions professionnelles jusqu'à 300 invités, avec traiteur, décoration et parking dédié.",
+          "Nos espaces sont dédiés aux réunions professionnelles, dîners entre amis, afterworks et réceptions professionnelles, avec une capacité maximale de 80 personnes. La salle de réunion dispose de 20 places assises. Nous n'organisons pas de mariages.",
       },
       {
         question: "Y a-t-il une politique d'annulation ?",
@@ -198,8 +196,8 @@ export const DEFAULT_CONTENT = {
   },
   roomsPage: {
     eyebrow: "Hébergement",
-    title: "Nos chambres & suites",
-    text: "Quatre catégories pensées pour chaque type de séjour, de la chambre Standard à la Suite Présidentielle.",
+    title: "Nos chambres",
+    text: "Trois catégories pensées pour chaque type de séjour : Confort, Prestige et Excelle.",
   },
   rooms: Object.fromEntries(
     ROOM_TYPES.map((room) => [
@@ -234,7 +232,7 @@ export const CONTENT_SECTIONS: { id: ContentSectionId; label: string; page: "Acc
   { id: "roomsTeaser", label: "Aperçu des chambres", page: "Accueil" },
   { id: "stats", label: "Chiffres clés", page: "Accueil" },
   { id: "about", label: "Notre maison", page: "Accueil" },
-  { id: "events", label: "Salles de réunion & événementiel", page: "Accueil" },
+  { id: "events", label: "Salle de réunion & réceptions", page: "Accueil" },
   { id: "parking", label: "Parking", page: "Accueil" },
   { id: "services", label: "Équipements & services", page: "Accueil" },
   { id: "gallery", label: "Galerie", page: "Accueil" },
@@ -244,7 +242,7 @@ export const CONTENT_SECTIONS: { id: ContentSectionId; label: string; page: "Acc
   { id: "faq", label: "Questions fréquentes", page: "Accueil" },
   { id: "finalCta", label: "Appel final", page: "Accueil" },
   { id: "roomsPage", label: "En-tête de la page", page: "Chambres" },
-  { id: "rooms", label: "Les 4 chambres (aussi dans le formulaire de réservation)", page: "Chambres" },
+  { id: "rooms", label: "Les 3 chambres (aussi dans le formulaire de réservation)", page: "Chambres" },
 ];
 
 /**
@@ -262,11 +260,11 @@ export const FIELD_LABELS: Record<string, string> = {
   "hero.subtitle": "Texte sous le titre",
   "hero.primaryCta": "Bouton principal",
   "hero.secondaryCta": "Bouton secondaire",
-  "hero.airportTitle": "Encadré aéroport — titre",
-  "hero.airportValue": "Encadré aéroport — durée",
-  "hero.airportNote": "Encadré aéroport — note",
+  "hero.locationTitle": "Encadré situation — titre",
+  "hero.locationValue": "Encadré situation — durée",
+  "hero.locationNote": "Encadré situation — note",
   "stats.items": "Chiffre",
-  "stats.items.*.value": "Valeur (ex. 48, 60+, 25 min)",
+  "stats.items.*.value": "Valeur (ex. 48, 60+, 5 min)",
   "stats.items.*.label": "Libellé",
   "about.highlights": "Points forts (un par ligne)",
   "events.spaces": "Espace",
@@ -293,7 +291,7 @@ export const FIELD_LABELS: Record<string, string> = {
   "rooms.*.name": "Nom",
   "rooms.*.price": "Prix par nuit (FCFA)",
   "rooms.*.capacity": "Personnes",
-  "rooms.*.size": "Surface (m²)",
+  "rooms.*.size": "Surface en m² (0 pour masquer)",
   "rooms.*.description": "Description",
   "rooms.*.amenities": "Équipements (un par ligne)",
 };

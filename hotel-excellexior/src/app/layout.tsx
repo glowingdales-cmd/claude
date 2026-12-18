@@ -21,23 +21,23 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hotelexcellexior.cm"),
   title: {
-    default: `${SITE.name} — Hôtel d'affaires & événementiel à Yaoundé`,
+    default: `${SITE.name} — Hôtel d'affaires à Yaoundé`,
     template: `%s — ${SITE.name}`,
   },
   description:
-    "Hôtel Excellexior à Yaoundé : chambres confortables, salles de réunion, parking sécurisé interne et externe, organisation de mariages et événements professionnels. Réservez en ligne ou sur WhatsApp.",
+    "Hôtel Excellexior à Yaoundé : chambres Confort, Prestige et Excelle, salle de réunion, restaurant et parking sécurisé, à 5 minutes de la Poste centrale. Réservez en ligne ou sur WhatsApp.",
   keywords: [
     "hotel Yaoundé",
     "hotel excellexior",
     "chambre hotel Yaoundé",
     "salle de reunion Yaoundé",
-    "mariage Yaoundé",
+    "hotel Kondengui",
     "parking securisé Yaoundé",
   ],
   openGraph: {
-    title: `${SITE.name} — Hôtel d'affaires & événementiel à Yaoundé`,
+    title: `${SITE.name} — Hôtel d'affaires à Yaoundé`,
     description:
-      "Chambres, salles de réunion, parking sécurisé et organisation d'événements au cœur de Yaoundé.",
+      "Chambres, salle de réunion, restaurant et parking sécurisé au cœur de Yaoundé.",
     url: "https://www.hotelexcellexior.cm",
     siteName: SITE.name,
     locale: "fr_FR",
