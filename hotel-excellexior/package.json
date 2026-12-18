@@ -25,7 +25,7 @@
     "framer-motion": "^14.3.0",
     "jose": "^6.2.12",
     "lucide-react": "^1.58.0",
-    "next": "16.4.2",
+    "next": "16.5.3",
     "prisma": "^5.22.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -40,8 +40,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "$zod"
+    }
   }
 }
