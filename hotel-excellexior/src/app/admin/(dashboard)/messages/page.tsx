@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
 import { prisma } from "@/lib/prisma";
+import { formatTimestamp } from "@/lib/admin-format";
 import MessageRowActions from "@/components/admin/message-row-actions";
 
 export const metadata: Metadata = { title: "Messages" };
@@ -28,7 +27,7 @@ export default async function AdminMessagesPage() {
                   {m.fullName} · {m.email}{m.phone ? ` · ${m.phone}` : ""}
                 </p>
                 <p className="text-xs text-ink/40">
-                  {format(m.createdAt, "dd MMM yyyy à HH:mm", { locale: fr })}
+                  {formatTimestamp(m.createdAt)}
                 </p>
               </div>
               <MessageRowActions id={m.id} status={m.status} />

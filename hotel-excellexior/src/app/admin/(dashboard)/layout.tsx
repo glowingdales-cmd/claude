@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BedDouble, Images, KeyRound, LayoutDashboard, Mail, Type } from "lucide-react";
 import { getSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import LogoutButton from "@/components/admin/logout-button";
 
 const NAV = [
@@ -12,6 +13,17 @@ const NAV = [
   { href: "/admin/mot-de-passe", label: "Mot de passe", icon: KeyRound },
 ];
 
+/** What is waiting for the staff, next to the menu entry that handles it. */
+function CountBadge({ count }: { count?: number }) {
+  if (!count) return null;
+  return (
+    <span className="rounded-full bg-brass px-1.5 py-0.5 text-[11px] font-bold leading-none text-ink">
+      {count}
+      <span className="sr-only"> à traiter</span>
+    </span>
+  );
+}
+
 export default async function AdminDashboardLayout({
   children,
 }: {
@@ -20,7 +32,15 @@ export default async function AdminDashboardLayout({
   // The proxy already redirects unauthenticated requests away from /admin,
   // so this is only reached with a valid session — session is read here
   // purely to greet the admin by name.
-  const session = await getSession();
+  const [session, pendingReservations, newMessages] = await Promise.all([
+    getSession(),
+    prisma.reservation.count({ where: { status: "PENDING" } }),
+    prisma.contactMessage.count({ where: { status: "NEW" } }),
+  ]);
+  const counts: Record<string, number> = {
+    "/admin/reservations": pendingReservations,
+    "/admin/messages": newMessages,
+  };
 
   return (
     <div className="min-h-screen bg-stone-soft">
@@ -36,6 +56,7 @@ export default async function AdminDashboardLayout({
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
+                <CountBadge count={counts[href]} />
               </Link>
             ))}
           </nav>
@@ -57,6 +78,7 @@ export default async function AdminDashboardLayout({
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {label}
+            <CountBadge count={counts[href]} />
           </Link>
         ))}
       </nav>

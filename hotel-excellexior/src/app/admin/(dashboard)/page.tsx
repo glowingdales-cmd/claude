@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
 import { prisma } from "@/lib/prisma";
+import { getSiteContent } from "@/lib/site-content";
+import { formatStayDate } from "@/lib/admin-format";
 import StatusBadge from "@/components/admin/status-badge";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
 export default async function AdminDashboardPage() {
-  const [total, pending, awaitingPayment, newMessages, recentReservations, recentMessages] =
+  const [total, pending, awaitingPayment, newMessages, recentReservations, recentMessages, content] =
     await Promise.all([
       prisma.reservation.count(),
       prisma.reservation.count({ where: { status: "PENDING" } }),
@@ -16,7 +16,10 @@ export default async function AdminDashboardPage() {
       prisma.contactMessage.count({ where: { status: "NEW" } }),
       prisma.reservation.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
       prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
+      getSiteContent(),
     ]);
+
+  const roomNames: Record<string, { name: string }> = content.rooms;
 
   const stats = [
     { label: "Réservations totales", value: total },
@@ -63,8 +66,8 @@ export default async function AdminDashboardPage() {
               {recentReservations.map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-3 font-medium text-ink">{r.fullName}</td>
-                  <td className="px-4 py-3 text-ink/70">{r.roomType}</td>
-                  <td className="px-4 py-3 text-ink/70">{format(r.checkIn, "dd MMM yyyy", { locale: fr })}</td>
+                  <td className="px-4 py-3 text-ink/70">{roomNames[r.roomType]?.name ?? r.roomType}</td>
+                  <td className="px-4 py-3 text-ink/70">{formatStayDate(r.checkIn)}</td>
                   <td className="px-4 py-3"><StatusBadge kind="status" value={r.status} /></td>
                   <td className="px-4 py-3"><StatusBadge kind="payment" value={r.paymentStatus} /></td>
                 </tr>
