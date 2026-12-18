@@ -47,8 +47,8 @@ Copier `.env.example` vers `.env` et ajuster :
    sortant). Chaque photo est donc un emplacement réservé stylisé
    (`PhotoPlaceholder`) — à remplacer par de vraies images (`next/image`)
    dans `src/lib/constants.ts` et les composants `sections/*`.
-2. **Coordonnées.** Téléphones, WhatsApp, adresse et codes marchands sont dans
-   `src/lib/constants.ts` ; l'adresse e-mail reste à confirmer.
+2. **Coordonnées.** Téléphones, WhatsApp, e-mails, adresse et codes marchands sont dans
+   `src/lib/constants.ts`.
 3. **Paiement Orange Money / MTN Mobile Money.** Sans contrat marchand
    actif, le site ne peut pas débiter automatiquement un client. Le
    formulaire de réservation affiche donc le code marchand de l'hôtel et

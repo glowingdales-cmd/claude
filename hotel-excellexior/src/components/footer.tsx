@@ -75,10 +75,12 @@ export default function Footer() {
                 WhatsApp (messages) : {SITE.whatsappLabel}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
-              <a className="cursor-pointer hover:text-brass" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </li>
+            {[SITE.reservationEmail, SITE.email].map((email) => (
+              <li key={email} className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                <a className="min-w-0 cursor-pointer break-words hover:text-brass" href={`mailto:${email}`}>{email}</a>
+              </li>
+            ))}
           </ul>
         </div>
 

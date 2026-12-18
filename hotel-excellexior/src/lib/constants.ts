@@ -13,7 +13,8 @@ export const SITE = {
   ],
   whatsappNumber: "237671694226",
   whatsappLabel: "671 69 42 26",
-  email: "contact@hotelexcellexior.cm",
+  email: "contact@hotelexcellexior.com",
+  reservationEmail: "reservation@hotelexcellexior.com",
   facebook: "https://www.facebook.com/Hotelexcellexior",
   merchantName: "HOTEL EXCELLE-XIOR",
 } as const;

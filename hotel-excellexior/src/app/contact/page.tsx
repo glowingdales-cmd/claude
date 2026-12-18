@@ -46,8 +46,11 @@ export default async function ContactPage({
                   <Phone className="h-4 w-4 text-brass" aria-hidden="true" /> Appels {phone.operator} : {phone.label}
                 </a>
               ))}
+              <a href={`mailto:${SITE.reservationEmail}`} className="flex cursor-pointer items-center gap-2 hover:text-brass">
+                <Mail className="h-4 w-4 text-brass" aria-hidden="true" /> Réservations : {SITE.reservationEmail}
+              </a>
               <a href={`mailto:${SITE.email}`} className="flex cursor-pointer items-center gap-2 hover:text-brass">
-                <Mail className="h-4 w-4 text-brass" aria-hidden="true" /> {SITE.email}
+                <Mail className="h-4 w-4 text-brass" aria-hidden="true" /> Informations : {SITE.email}
               </a>
               <a
                 href={`https://wa.me/${SITE.whatsappNumber}?text=${whatsappMessage}`}
